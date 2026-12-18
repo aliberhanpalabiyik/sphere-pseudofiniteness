@@ -15,5 +15,5 @@ roots = [
   "Rotations", "Scaling", "Chordal", "BorsukUlam", "Article",
   "Transfer", "PeriodicNets", "PeriodicRotations", "RotationAxes", "OneRotation",
   "Frame", "MatrixLimits", "Stability", "Commutator", "FiniteActions",
-  "Transitivity", "Clifford", "GHLimit", "Main", "Audit"
+  "Transitivity", "Clifford", "GHLimit", "Main", "Audit", "PaperCheck"
 ]
