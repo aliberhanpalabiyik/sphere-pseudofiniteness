@@ -41,42 +41,46 @@
   {\LARGE\bfseries Two rotations of the sphere\\[3pt] and pseudofiniteness\par}
 \end{center}
 \begin{abstract}
-We give a compact metric structure that is not pseudofinite, answering
-a conjecture of Goldbring and Cif\'u Lopes. We equip the two-sphere
-with two irrational rotations about perpendicular axes, each named by a
-$1$-Lipschitz function symbol. A nonexpansive self-map of the sphere
-either preserves all distances or identifies two antipodes. This gap
-controls compositions of arbitrary length in finite models. We show
-that pseudofiniteness would then force the sphere to be a limit of
-finite homogeneous metric spaces, contrary to a theorem of Gelander.
+We disprove the conjecture of Goldbring and Cif\'u Lopes that
+pseudofiniteness and pseudocompactness coincide in continuous logic.
+Our counterexample is the two-sphere with two irrational rotations
+about perpendicular axes, named by $1$-Lipschitz function symbols.
+A nonexpansive self-map of the sphere either preserves all distances
+or identifies two antipodes. This gap controls compositions of arbitrary
+length in finite models. We show that pseudofiniteness would force
+the sphere to be a limit of finite homogeneous metric spaces, contrary
+to a theorem of Gelander.
 \end{abstract}
 
 \section{Introduction}
 
-Can a sentence of continuous logic vanish in every finite structure
-of a given signature yet be positive in a compact one? We show that
-two unary function symbols suffice.
+\noindent\emph{Must every pseudocompact metric structure be pseudofinite?}
+
+Goldbring and Cif\'u Lopes proved this for languages with only predicates
+and constants. They conjectured that it holds for every
+signature \cite[Theorem~5.1 and the paragraph after Proposition~5.9]{GL}.
+Two unary functions suffice for a counterexample.
 
 We work in one-sorted continuous logic with all continuous connectives.
-Our metric spaces are nonempty, complete and of diameter at most one. A structure is \emph{pseudofinite}
-if every sentence that vanishes in all finite structures of its signature
-also vanishes in it. Replacing finite structures by compact ones gives
-\emph{pseudocompactness}. Goldbring and Cif\'u Lopes proved that these
-notions coincide for signatures consisting of predicates and constants.
-They conjectured that the equivalence holds for every signature
-\cite[Theorem~5.1 and the paragraph after Proposition~5.9]{GL}.
+Metric spaces are nonempty, complete and of diameter at most one.
+A structure is \emph{pseudofinite} if every sentence that vanishes in
+all finite structures of its signature also vanishes in it. Replacing
+finite structures by compact ones gives \emph{pseudocompactness}.
 
-The obstacle is that the signature fixes the modulus of continuity of
-each function. On a finite net we can apply an isometry and round its
-values to nearby points of the net. Rounding can increase a distance,
-however slightly. If the function must be nonexpansive, even one such
-increase disqualifies the resulting finite structure.
+Every finite structure is compact, so pseudofiniteness implies
+pseudocompactness. The converse is equivalent to asking whether
+\emph{every compact structure is pseudofinite}. Indeed, every compact
+structure is pseudocompact. If all compact structures were pseudofinite,
+a sentence vanishing in all finite structures would vanish in all compact
+structures and hence in all pseudocompact ones.
+
+The signature fixes a modulus of continuity for each function.
+Rounding an isometry to a finite net can increase a distance, however
+slightly. Even one such increase violates the requirement of nonexpansion.
 
 \step{The example}
-Give the unit sphere $\Sph\subset\R^3$ the normalized chordal metric
-\[
-                        d(x,y)=\tfrac12\|x-y\|_2 .
-\]
+On the unit sphere $\Sph\subset\R^3$ set
+$d(x,y)=\tfrac12\|x-y\|_2$.
 Fix an irrational $\alpha\in(0,1)$, for instance $\sqrt2-1$.
 Let $R_1$ and $R_2$ be rotations through $2\pi\alpha$ about the
 $x$-axis and the $z$-axis, respectively. We name them by unary symbols
@@ -89,13 +93,12 @@ the modulus at the midpoint of the two distances.
 The structure $M=(\Sph,d,R_1,R_2)$ is pseudocompact and is not pseudofinite.
 \end{theorem}
 
-Compactness gives pseudocompactness immediately. For the other assertion
-we argue by contradiction. Finite models approximating $M$ come with
-nonexpansive maps that need not be permutations. We will control the
-distance lost by \emph{all} their compositions. This lets us pass to smaller
-finite sets on which the induced maps are isometries. Suitable orbits
-will then give finite homogeneous spaces converging to the sphere, which
-Gelander's theorem forbids \cite[Corollary~1.3 and Remark~1.5(2)]{Gel}.
+Compactness gives pseudocompactness. If $M$ were pseudofinite, we could
+approximate it by finite structures whose maps need not be permutations.
+We bound the distance lost by \emph{all} compositions of these maps.
+This lets us pass to smaller sets on which the induced maps are isometries.
+Suitable orbits yield finite homogeneous spaces converging to the sphere,
+which Gelander's theorem forbids \cite[Corollary~1.3 and Remark~1.5(2)]{Gel}.
 
 \step{A dense orbit}
 Let $p$ be the north pole. The nonnegative powers of each rotation
@@ -330,6 +333,11 @@ $A_n$ isometrically. Fix a nonprincipal ultrafilter $\U$ on $\mathbb N$.
 By compactness and $1/n$-density, $[a_n]\mapsto\ulim a_n$ is an isometry
 from $\prod_{\U}(A_n,d)$ onto $\Sph$. Uniform convergence gives
 $\ulim S_n a_n=R(\ulim a_n)$, so the claim follows from \cite[Lemma~2.4]{GL}.
+
+\medskip
+\noindent{\small\textbf{Declaration of AI use.} OpenAI Codex assisted with the literature
+review, the development and checking of proofs, the Lean~4 formalization,
+and the drafting and revision of this article.\par}
 
 \begin{thebibliography}{GL}
 \small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}

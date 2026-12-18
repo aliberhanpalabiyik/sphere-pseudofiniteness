@@ -2,7 +2,9 @@
 
 [Read the paper](paper/sphere.pdf) · [Compare the proof with Lean](PROOF_MAP.md) · [Inspect the theorem](Main.lean#L20-L23) · [Run the checks](#check-the-proof)
 
-Can a sentence of continuous logic vanish in every finite structure of a given signature yet be positive in a compact one? **Yes.** Give the unit sphere in three dimensions half the Euclidean chordal distance. Name two rotations through the same irrational fraction of a turn about perpendicular axes. Require each function to be nonexpansive in every model. The resulting structure is compact, pseudocompact and not pseudofinite.
+**Must every pseudocompact metric structure be pseudofinite?** Goldbring and Cifú Lopes proved this for languages with only predicates and constants and [conjectured it for every signature](https://arxiv.org/pdf/1109.2246#page=13). This project gives a counterexample with two unary functions.
+
+On the unit sphere in three dimensions, take half the Euclidean distance and name two rotations through the same irrational fraction of a turn about perpendicular axes. Require each function to be nonexpansive in every model. The resulting structure is compact, hence pseudocompact. We prove that it is **not pseudofinite**. Equivalently, some continuous sentence vanishes in every finite structure of this signature but is positive on the sphere.
 
 The point of the example is the fixed continuity requirement. A finite net can approximate the sphere, but rounding an isometry to the net can increase a distance. The proof shows that even allowing arbitrary finite metric spaces cannot solve this problem for the two rotations together.
 
@@ -10,7 +12,7 @@ The point of the example is the fixed continuity requirement. A finite net can a
 
 | In the [article](paper/sphere.tex) | Key step | Lean entry points |
 | --- | --- | --- |
-| §1 · Introduction | Identify the signature, the normalized metric and the dense orbit. | [Logic](Logic.lean) · [Scaling](Scaling.lean) · [Rotations](Rotations.lean) |
+| §1 · Introduction | State the conjecture, specify the structure and find a dense orbit. | [Logic](Logic.lean) · [Scaling](Scaling.lean) · [Rotations](Rotations.lean) |
 | §2 · Finite models and distance loss | Construct the finite models from sentences and prove the sphere’s distortion gap. | [Diagram](Diagram.lean) · [Presentation](Presentation.lean) · [Borsuk–Ulam](BorsukUlam.lean) |
 | §3 · From long words to isometries | Control the maximum over all words, then retract each finite space onto a minimum-size image. | [Uniform control](Uniform.lean#L81-L132) · [Compression](Article.lean#L31-L56) |
 | §4 · A finite homogeneous approximation | Use finite orbits to obtain a forbidden Gromov–Hausdorff limit. | [Approximation](Article.lean#L58-L90) · [Sphere obstruction and conclusion](Main.lean#L10-L23) |
@@ -48,3 +50,7 @@ pdflatex -interaction=nonstopmode -halt-on-error "-output-directory=.build" pape
 ```
 
 Open `.build/sphere.pdf`. The included version was built with TeX Live 2025. Metadata can differ across builds.
+
+## Declaration of AI use
+
+OpenAI Codex assisted with the literature review, the development and checking of proofs, the Lean 4 formalization, and the drafting and revision of the article and documentation. The build and audit commands above let readers check the formal proof independently.
