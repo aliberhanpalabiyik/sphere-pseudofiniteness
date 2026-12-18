@@ -1,16 +1,18 @@
 # Two rotations of the sphere and pseudofiniteness
 
-[Read the paper](paper/sphere.pdf) · [Compare the proof with Lean](PROOF_MAP.md) · [Inspect the theorem](PaperCheck.lean#L82-L88) · [Run the checks](#check-the-proof) · [AI use](#declaration-of-ai-use)
+## Declaration of AI use
+
+OpenAI Codex assisted with the literature review, the development and checking of mathematical arguments, the writing and testing of the Lean 4 formalization, and the drafting and revision of the article and documentation. The [proof comparison](PROOF_MAP.md) distinguishes the statements checked by Lean from the mathematical explanations and historical claims in the text.
+
+[Read the paper](paper/sphere.pdf) · [Compare the proof with Lean](PROOF_MAP.md) · [Inspect the theorem](PaperCheck.lean#L82-L88) · [Run the checks](#check-the-proof)
+
+## The problem
 
 **Must every pseudocompact metric structure be pseudofinite?** Goldbring and Cifú Lopes proved this for languages with only predicates and constants and [conjectured it for every signature](https://arxiv.org/pdf/1109.2246#page=13). This project gives a counterexample with two unary functions.
 
 On the unit sphere in three dimensions, take half the Euclidean distance and name two rotations through the same irrational fraction of a turn about perpendicular axes. Require each function to be nonexpansive in every model. The resulting structure is compact, hence pseudocompact. We prove that it is **not pseudofinite**. Equivalently, some continuous sentence vanishes in every finite structure of this signature but is positive on the sphere.
 
 The point of the example is the fixed continuity requirement. A finite net can approximate the sphere, but rounding an isometry to the net can increase a distance. The proof shows that even allowing arbitrary finite metric spaces cannot solve this problem for the two rotations together.
-
-## Declaration of AI use
-
-OpenAI Codex assisted with the literature review, the development and checking of mathematical arguments, the writing and testing of the Lean 4 formalization, and the drafting and revision of the article and documentation. The [proof comparison](PROOF_MAP.md) distinguishes the statements checked by Lean from the mathematical explanations and historical claims in the text.
 
 ## Follow the argument
 
