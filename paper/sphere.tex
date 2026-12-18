@@ -1,18 +1,22 @@
-% Standalone article. Compile twice with pdflatex sphere.tex.
+% Standalone article. Run pdfLaTeX twice to resolve cross-references.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=31mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[margin=29mm,top=26mm,bottom=24mm,headheight=14pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[sc]{mathpazo}
-\usepackage{microtype,fancyhdr,xcolor}
-\definecolor{ink}{HTML}{1E485E}
+\usepackage{microtype,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{1C4258}
 \usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
-  pdftitle={Two rotations of the sphere and pseudofiniteness}]{hyperref}
+  pdftitle={Two rotations of the sphere and pseudofiniteness},
+  pdfsubject={Pseudofiniteness and pseudocompactness in continuous logic},
+  pdfkeywords={continuous logic, pseudofiniteness, metric structures, Lean}]{hyperref}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\itshape Two rotations of the sphere and pseudofiniteness}
+\fancyhead[L]{\footnotesize\scshape Two rotations of the sphere and pseudofiniteness}
 \fancyhead[R]{\small\thepage}
-\renewcommand{\headrulewidth}{0.25pt}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.55em}{}
+\titlespacing*{\section}{0pt}{2ex plus .6ex minus .3ex}{1ex}
 \newtheorem*{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\U}{\mathcal U}
@@ -21,11 +25,15 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\GH}{d_{\mathrm{GH}}}
 \newcommand{\eps}{\varepsilon}
-\newcommand{\heading}[1]{\section*{#1}}
-\setlength{\emergencystretch}{1.2em}
+\newcommand{\step}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\setlength{\emergencystretch}{1em}
 \widowpenalty=10000
 \clubpenalty=10000
 \raggedbottom
+\setlength{\jot}{2pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}}
 
 \begin{document}
 \thispagestyle{plain}
@@ -33,73 +41,86 @@
   {\LARGE\bfseries Two rotations of the sphere\\[3pt] and pseudofiniteness\par}
 \end{center}
 \begin{abstract}
-The two-sphere with two irrational rotations about perpendicular axes,
-each named by a $1$-Lipschitz function symbol, is compact but not
-pseudofinite. This answers a conjecture of Goldbring and Cif\'u Lopes
-in the negative. The key observation is that a
-nonexpansive self-map of the sphere either preserves all distances or
-identifies two antipodal points. This dichotomy lets us control words of
-arbitrary length in finite approximations.
+We give a compact metric structure that is not pseudofinite, answering
+a conjecture of Goldbring and Cif\'u Lopes. We equip the two-sphere
+with two irrational rotations about perpendicular axes, each named by a
+$1$-Lipschitz function symbol. A nonexpansive self-map of the sphere
+either preserves all distances or identifies two antipodes. This gap
+controls compositions of arbitrary length in finite models. We show
+that pseudofiniteness would then force the sphere to be a limit of
+finite homogeneous metric spaces, contrary to a theorem of Gelander.
 \end{abstract}
 
-\heading{The counterexample}
+\section{Introduction}
 
-We work with one-sorted metric structures of diameter at most one and
-allow all continuous connectives. A structure is \emph{pseudofinite} if
-every sentence vanishing in all finite structures of the same signature
-vanishes in it. Replacing finite structures by compact ones
-gives \emph{pseudocompactness}. Goldbring and Cif\'u Lopes proved that
-these notions coincide for signatures consisting of predicates and constants,
-and conjectured that they always coincide
+Can a sentence of continuous logic vanish in every finite structure
+of a given signature yet be positive in a compact one? We show that
+two unary function symbols suffice.
+
+We work in one-sorted continuous logic with all continuous connectives.
+Our metric spaces are nonempty, complete and of diameter at most one. A structure is \emph{pseudofinite}
+if every sentence that vanishes in all finite structures of its signature
+also vanishes in it. Replacing finite structures by compact ones gives
+\emph{pseudocompactness}. Goldbring and Cif\'u Lopes proved that these
+notions coincide for signatures consisting of predicates and constants.
+They conjectured that the equivalence holds for every signature
 \cite[Theorem~5.1 and the paragraph after Proposition~5.9]{GL}.
 
-The difficulty with a function is already visible on a finite net. We can
-apply the function and round the result to a nearby point of the net.
-Even for an isometry, rounding may increase some distances. If the signature
-requires a nonexpansive function, any such increase disqualifies the finite
-structure, however fine the net.
+The obstacle is that the signature fixes the modulus of continuity of
+each function. On a finite net we can apply an isometry and round its
+values to nearby points of the net. Rounding can increase a distance,
+however slightly. If the function must be nonexpansive, even one such
+increase disqualifies the resulting finite structure.
 
-Let $\Sph$ be the unit sphere in $\R^3$ with the normalized chordal metric
+\step{The example}
+Give the unit sphere $\Sph\subset\R^3$ the normalized chordal metric
 \[
                         d(x,y)=\tfrac12\|x-y\|_2 .
 \]
-Fix an irrational $\alpha\in(0,1)$, for instance $\sqrt2-1$. Let $R_1$ and
-$R_2$ be rotations through $2\pi\alpha$ about the $x$-axis and the $z$-axis,
-respectively. Our language has two unary function symbols $f_1,f_2$ with
-modulus $\Delta(\eps)=\eps$. Thus every interpretation satisfies
-$d(f_jx,f_jy)\le d(x,y)$. Otherwise the midpoint of the two distances
-would be an admissible tolerance contradicting the modulus.
+Fix an irrational $\alpha\in(0,1)$, for instance $\sqrt2-1$.
+Let $R_1$ and $R_2$ be rotations through $2\pi\alpha$ about the
+$x$-axis and the $z$-axis, respectively. We name them by unary symbols
+$f_1,f_2$ with modulus $\Delta(\eps)=\eps$. Thus in every structure,
+$d(x,y)<\eps$ implies $d(f_jx,f_jy)\le\eps$ for $0<\eps\le1$.
+Equivalently, $d(f_jx,f_jy)\le d(x,y)$. Any violation would contradict
+the modulus at the midpoint of the two distances.
 
 \begin{theorem}
 The structure $M=(\Sph,d,R_1,R_2)$ is pseudocompact and is not pseudofinite.
 \end{theorem}
 
-Compactness gives the first assertion. For the second, we will show that
-pseudofiniteness would make the sphere a Gromov--Hausdorff limit of
-finite \emph{homogeneous} metric spaces, that is, finite spaces whose
-isometries act transitively. Gelander's theorem rules this out
-\cite[Corollary~1.3 and Remark~1.5(2)]{Gel}.
+Compactness gives pseudocompactness immediately. For the other assertion
+we argue by contradiction. Finite models approximating $M$ come with
+nonexpansive maps that need not be permutations. We will control the
+distance lost by \emph{all} their compositions. This lets us pass to smaller
+finite sets on which the induced maps are isometries. Suitable orbits
+will then give finite homogeneous spaces converging to the sphere, which
+Gelander's theorem forbids \cite[Corollary~1.3 and Remark~1.5(2)]{Gel}.
 
-To see where transitivity might come from, let $p$ be the north pole.
-The nonnegative powers of each rotation are dense in the circle of
-rotations about its axis. Indeed, irrationality gives density of the
-integer powers, and in a compact group the nonnegative powers have
-the same closure as the integer powers.
-The first circle moves $p$ to any latitude, and the second supplies any
-longitude. Thus the points $w(p)$, for words $w$ in $R_1,R_2$ without
+\step{A dense orbit}
+Let $p$ be the north pole. The nonnegative powers of each rotation
+are dense in the circle of rotations about its axis. Indeed, irrationality
+gives density of the integer powers, and in a compact group the nonnegative
+powers have the same closure. Rotating about the $x$-axis takes $p$ to
+any latitude. Rotating about the $z$-axis then supplies any longitude.
+It follows that the points $w(p)$, for words $w$ in $R_1,R_2$ without
 inverses, are dense in $\Sph$.
 
-\heading{What pseudofiniteness would give}
+\newpage
+\section{Finite models and distance loss}
 
-Suppose that $M$ is pseudofinite. By \cite[Lemma~2.4]{GL}, it is
-elementarily equivalent to a metric ultraproduct of finite structures.
-Compactness of the sphere lets us obtain an isomorphism. We give the
-argument directly so that we can work with representatives of points.
+Suppose $M$ is pseudofinite. We realize $M$ as a metric ultraproduct
+of finite structures, keeping track of representatives
+(cf.\ \cite[Lemma~2.4]{GL}).
 
-\begin{lemma}\label{presentation}
-There are finite structures $A_n=(A_n,d_n,f_{1,n},f_{2,n})$, a nonprincipal
-ultrafilter $\U$ on $\mathbb N$, and a surjection
-$\pi:\prod_n A_n\to\Sph$ such that, for all sequences $a=(a_n),b=(b_n)$,
+For a nonprincipal ultrafilter $\U$ on $\mathbb N$, \emph{almost all} means
+on a set in $\U$. We write $\ulim y_n=y$ if every neighborhood of $y$
+contains $y_n$ for almost all $n$.
+
+\begin{lemma}[Finite models]\label{presentation}
+There are finite structures $A_n=(A_n,d_n,f_{1,n},f_{2,n})$,
+a nonprincipal ultrafilter $\U$ and a surjection
+$\pi:\prod_n A_n\to\Sph$ such that for all $a,b\in\prod_n A_n$,
 \begin{align}
  d(\pi a,\pi b)&=\ulim d_n(a_n,b_n),\label{metric}\\
  \pi\big((f_{j,n}(a_n))_n\big)&=R_j(\pi a)\qquad(j=1,2).\label{maps}
@@ -107,78 +128,79 @@ $\pi:\prod_n A_n\to\Sph$ such that, for all sequences $a=(a_n),b=(b_n)$,
 \end{lemma}
 
 \begin{proof}
-For $n\ge1$ put $r=1/n$ and choose a finite $r$-net $x_1,\ldots,x_k$ in $\Sph$.
-We ask for points $b_1,\ldots,b_k$ in a finite structure $A$ satisfying
+Put $r=1/n$ for $n\ge1$. Choose $x_1,\ldots,x_k\in\Sph$ so that
+$\min_i d(x,x_i)<r$ for every $x\in\Sph$. In a finite structure $A$ we
+seek points $b_1,\ldots,b_k$ satisfying
 \begin{align*}
  |d_A(b_i,b_\ell)-d(x_i,x_\ell)|&\le r,\\
  |d_A(f_j b_i,b_\ell)-d(R_jx_i,x_\ell)|&\le r,\\
  \sup_{a\in A}\min_i d_A(a,b_i)&\le 2r .
 \end{align*}
-Here the first two inequalities range over all indicated indices.
-To obtain these points, form a sentence by taking the infimum over
-$\bar b$ of the maximum of the first two errors and the positive part of
-$\sup_a\min_i d(a,b_i)-r$. The distances in the sphere are just numerical
-constants in this sentence. Its value in $M$ is zero, witnessed by $\bar x$.
-It has value less than $r$ in some finite structure, since otherwise
-the positive part of $r$ minus the sentence would vanish in every finite
-structure and be positive in $M$. Choose a tuple with maximum below $r$.
+Let $\sigma$ be the infimum over $\bar b$ of the maximum of the first
+two errors over all indices and $\max\{\sup_a\min_i d(a,b_i)-r,0\}$.
+The sphere distances are numerical constants in the connectives, so
+$\sigma$ is a sentence. The tuple $\bar x$ gives $\sigma^M=0$.
+Some finite $A$ has $\sigma^A<r$, since otherwise $\max\{r-\sigma,0\}$
+would vanish in every finite structure but have value $r$ in $M$.
+Choose a tuple with maximum below $r$.
 
-Call the resulting structure $A_n$. For each $a\in A_n$ choose a center
-$b_i$ within $2r$ and put $q_n(a)=x_i$. The distance error of $q_n$ is at
-most $5r$, by moving both points to their centers. Its image is $4r$-dense,
-since $q_n(b_i)$ is within $3r$ of $x_i$. If $q_n(a)=x_i$ and
-$q_n(f_{j,n}a)=x_\ell$, then
+Call this structure $A_n$. For each $a\in A_n$ choose an index $i(a)$
+with $d_n(a,b_{i(a)})\le2r$ and put $q_n(a)=x_{i(a)}$.
+Moving two points to their centers bounds the distance error of $q_n$
+by $2r+r+2r=5r$. Even if two labels name the same point,
+$d(q_n(b_i),x_i)\le 2r+r$, so the image is $4r$-dense.
+For $i=i(a)$ and $\ell=i(f_{j,n}a)$, nonexpansion gives
 \[
  d(R_jx_i,x_\ell)\le d_n(f_{j,n}b_i,b_\ell)+r
  \le d_n(b_i,a)+d_n(f_{j,n}a,b_\ell)+r\le5r .
 \]
-The middle inequality uses exact nonexpansion in $A_n$.
 
-Fix a nonprincipal ultrafilter $\U$ and set $\pi a=\ulim q_n(a_n)$.
-This limit exists by compactness. The density estimate makes $\pi$ onto,
-and the two error estimates give \eqref{metric} and \eqref{maps}.
+Fix a nonprincipal $\U$ and set $\pi a=\ulim q_n(a_n)$, which exists
+by compactness. Choosing $a_n$ with $q_n(a_n)$ within $4r$ of any
+prescribed point shows that $\pi$ is onto. Letting $r$ tend to zero in
+the two $5r$ estimates gives \eqref{metric} and \eqref{maps}.
 \end{proof}
 
-Here \emph{almost all} $n$ means a set of indices belonging to $\U$.
-Thus $\ulim y_n=y$ means that each neighborhood of $y$ contains $y_n$
-for almost all $n$. By \eqref{metric}, two sequences represent the same
-point precisely when their distances tend to zero along $\U$.
+By \eqref{metric}, two sequences represent the same point precisely
+when their distances tend to zero along $\U$.
 
-\heading{Why long words cannot collapse distances}
-
-For a nonexpansive self-map $u$ of a compact metric space, write
+For a nonexpansive self-map $u$ of a compact metric space, define its
+\emph{distortion} as the largest drop in distance,
 \[
               D(u)=\max_{x,y}\bigl(d(x,y)-d(ux,uy)\bigr).
 \]
-The \emph{distortion} $D(u)$ measures the largest drop in distance under $u$.
 
-\begin{lemma}\label{gap}
+\begin{lemma}[Distortion gap]\label{gap}
 Every nonexpansive map $u:\Sph\to\Sph$ has $D(u)\in\{0,1\}$.
 \end{lemma}
 \begin{proof}
-If $u$ misses a point, stereographic projection from that point turns $u$
-into a continuous map from $\Sph$ to $\R^2$. By the Borsuk--Ulam theorem
-\cite[Satz~II]{Bor}, two antipodal points have the same image. Their
-original distance is one, so $D(u)=1$.
+If $u$ misses a point, compose it with stereographic projection from
+that point. The resulting continuous map to $\R^2$ agrees at two
+antipodes by Borsuk--Ulam \cite[Satz~II]{Bor}. The projection is injective,
+so $u$ identifies the same pair. Their distance is one, hence $D(u)=1$.
 
-If $u$ is onto, take $y$ with $u(y)=-u(x)$. Then $1\le d(x,y)\le1$,
-forcing $y=-x$. Thus $u$ preserves antipodes. In the identity
+If $u$ is onto, fix $x$ and take $y$ with $u(y)=-u(x)$. Then
+$1=d(ux,uy)\le d(x,y)\le1$, forcing $y=-x$. Thus $u$ preserves
+antipodes. By the parallelogram law,
 \[
-                   d(x,y)^2+d(x,-y)^2=1
+                   d(x,y)^2+d(x,-y)^2=1 .
 \]
-neither summand can increase under $u$, and their sum remains one.
+Neither summand can increase under $u$, and their sum remains one.
 Both distances are therefore preserved.
 \end{proof}
 
-For each $n$ let $W_n$ be the finite set of transformations of $A_n$
-obtained by composing $f_{1,n}$ and $f_{2,n}$, including the identity.
-By \eqref{maps}, each fixed word induces an isometry on the sphere.
-But the word we need will depend on $n$, with no bound on its length.
-Could the small losses at successive letters add up to a substantial
-loss? The gap in Lemma~\ref{gap} prevents this.
+\newpage
+\section{From long words to isometries}
 
-\begin{lemma}\label{uniform}
-$\displaystyle \ulim\max_{w\in W_n}D(w)=0$.
+Let $W_n$ be the finite set of transformations of $A_n$ obtained by
+composing $f_{1,n}$ and $f_{2,n}$, including the identity. By \eqref{maps},
+each fixed word induces an isometry of the sphere. We need more.
+To find a word with the smallest possible image in $A_n$, we may need
+a different word for every $n$, with no bound on its length.
+The gap in Lemma~\ref{gap} gives precisely the uniform control we need.
+
+\begin{lemma}[Uniform control]\label{uniform}
+$\displaystyle \lim_{n\to\U}\max_{w\in W_n} D(w)=0$.
 \end{lemma}
 \begin{proof}
 Choose \emph{any} nonexpansive maps $u_n:A_n\to A_n$. They define a
@@ -192,12 +214,17 @@ Indeed, for any $a,b$ the loss on $\pi a,\pi b$ is the limit of the
 losses on $a_n,b_n$, hence at most $\ulim D(u_n)$. Choosing a maximizing
 pair in each $A_n$ gives equality for the resulting pair on the sphere.
 
-By \eqref{maps}, $\delta_n=\max_{j=1,2}D(f_{j,n})\xrightarrow{\U}0$.
-Suppose $L=\ulim\max_{w\in W_n}D(w)>0$. Since $L\le1$, the threshold
-$t=L/2$ lies in $(0,1)$. For almost all $n$ some word in $W_n$ has
-distortion at least $t$.
-Read such a word in order of application and stop when its
-distortion first reaches or exceeds $t$. The identity has distortion zero, and
+For the two generators, \eqref{maps} and the preceding equality give
+\[
+           \delta_n=\max_{j=1,2}D(f_{j,n})\xrightarrow{\U}0 .
+\]
+The maxima over $W_n$ lie in $[0,1]$, so they have an ultralimit $L$.
+Suppose $L>0$ and put $t=L/2\in(0,1)$. For almost all $n$ some word
+has distortion above $t$.
+
+Read such a word in order of application and stop at the first prefix
+whose distortion reaches or exceeds $t$. The identity has distortion
+zero, and
 \[
           D(v\circ w)\le D(w)+D(v)
 \]
@@ -207,92 +234,105 @@ Use the identity at the remaining indices. The induced map $u$ on the
 sphere has $D(u)=t$, contrary to Lemma~\ref{gap}.
 \end{proof}
 
-\heading{From transformations to isometries}
+\step{A retraction of minimum image size}
+We now use the uniform bound to replace the finite maps by isometries.
+First we find a word whose image no further word can shrink.
 
-The finite maps $f_{j,n}$ need not be permutations. We will find a
-subset of each $A_n$ on which both maps become isometries after a small
-adjustment. The idea is to shrink $A_n$ as far as any word can shrink it.
-On the resulting set no further identifications are possible.
-
-Fix $n$ and temporarily suppress the index. Choose $m\in W$ with
-$|m(A)|$ as small as possible and put $B=m(A)$. Since $m^2(A)\subseteq B$,
-minimality gives $m(B)=B$. Thus $m$ permutes $B$. Some positive power
-$e$ of $m$ fixes $B$ pointwise and maps $A$ onto $B$. In particular
-$e^2=e$. Since $e$ identifies $a$ and $ea$, we have
+Fix $n$ and suppress the index. Choose $m\in W$ with $|m(A)|$
+minimal and put $B=m(A)$. Since $m^2(A)\subseteq B$, minimality
+gives $m(B)=B$. Thus $m$ permutes $B$. Some positive power $e$ of
+$m$ fixes $B$ pointwise and maps $A$ onto $B$. In particular $e^2=e$.
+Hence
 \[
                 d(a,ea)=d(a,ea)-d(ea,e^2a)\le D(e).
 \]
-For $j=1,2$ define $g_j:B\to B$ by $g_j(b)=e(f_j b)$.
-Its image is $ef_je(A)\subseteq B$, which equals $B$ by minimality.
-Each $g_j$ is therefore a nonexpansive permutation of a finite metric
-space, hence an isometry. Indeed, its inverse is a positive power and
-is itself nonexpansive.
+Define $g_j:B\to B$ by $g_j(b)=e(f_j b)$ for $j=1,2$.
+Its image is $ef_je(A)\subseteq B$. Since $ef_je$ is a word, minimality
+forces equality. Thus $g_j$ is a nonexpansive permutation of a finite
+metric space. Its inverse is a positive power of $g_j$, hence is also
+nonexpansive. It follows that $g_j$ is an isometry.
 
-Restore the index $n$. Here we use the full strength of Lemma~\ref{uniform}.
-However long the word defining $e_n$ may be, $\ulim D(e_n)=0$.
-Consequently $(a_n)_n$ and $(e_n a_n)_n$ represent the same point.
-It follows that $\pi$ restricted to $\prod_n B_n$ is still onto. Moreover,
-for $b=(b_n)\in\prod_n B_n$ we have
+\step{The limit is unchanged}
+Restore the index $n$. By Lemma~\ref{uniform}, $\ulim D(e_n)=0$.
+The displacement bound above shows that $e_n$ moves points by
+an amount tending uniformly to zero along $\U$. Thus $a=(a_n)_n$
+and $(e_na_n)_n$ represent the same point. In particular $\pi$ is
+still onto when restricted to $\prod_n B_n$. For $b\in\prod_n B_n$,
+applying the same observation to $(f_{j,n}b_n)_n$ gives
 \[
         \pi((g_{j,n}b_n)_n)=\pi((f_{j,n}b_n)_n)=R_j(\pi b).
 \]
-We have thus replaced both finite maps by isometries without changing
-the sphere or its two rotations in the limit.
+We have replaced the finite maps by isometries while preserving
+both rotations in the limit.
 
 \newpage
-\heading{A finite homogeneous approximation}
+\section{A finite homogeneous approximation}
 
-Choose $p_n\in B_n$ representing the north pole $p$. Let $O_n$ be the orbit
-of $p_n$ under the group generated by $g_{1,n},g_{2,n}$, with the metric
-inherited from $B_n$. Each $O_n$ is a finite homogeneous metric space,
-since the group acts transitively on its orbit by isometries.
+Choose $p_n\in B_n$ representing the north pole $p$. Let $O_n$ be the
+orbit of $p_n$ under the group generated by $g_{1,n},g_{2,n}$.
+With the metric inherited from $B_n$, each $O_n$ is finite and
+\emph{homogeneous}, meaning that its isometries act transitively.
 
-Every point $x\in\Sph$ has a representative in $\prod_n O_n$. Indeed,
-take $a_n\in B_n$ representing $x$ and let $b_n$ be a nearest point of
-$O_n$ to $a_n$. For every fixed word $w$, write $w_n$ for its evaluation
-at $g_{1,n},g_{2,n}$. Since $w_n p_n\in O_n$,
+\step{Representatives in the orbits}
+Given $x\in\Sph$, take $a_n\in B_n$ representing $x$ and let $b_n$
+be a nearest point of $O_n$ to $a_n$. For any fixed word $w$, let $w_n$
+denote its evaluation at $g_{1,n},g_{2,n}$. Since $w_n p_n\in O_n$,
 \[
  d(x,\pi b)=\ulim d_n(a_n,b_n)
        \le \ulim d_n(a_n,w_n p_n)=d(x,w(p)).
 \]
-The orbit of $p$ is dense, so the left side is zero.
+Since $b$ is independent of $w$ and the forward orbit of $p$ is dense,
+the left side is zero. Thus $\pi$ maps $\prod_n O_n$ onto $\Sph$.
 
-It remains to pass from this description of the sphere to ordinary metric
-approximation. Recall that the Gromov--Hausdorff distance between two
-compact metric spaces is the infimum of the Hausdorff distances between
-isometric copies of them in a common metric space.
+\step{Convergence}
+Recall that the Gromov--Hausdorff distance
+$\GH(X,Y)$ is the infimum of the Hausdorff distances
+between isometric copies of $X$ and $Y$
+in a common metric space.
 
-Fix $r>0$ and take a finite \emph{open} $r$-net
-$x_1,\ldots,x_k$ in $\Sph$. Choose representatives $x_{i,n}\in O_n$.
-For almost all $n$ their pairwise distances agree with those of the
-$x_i$ to within $r$. They also form a closed $r$-net of $O_n$ for almost
-all $n$. Otherwise, choosing uncovered points on a set in $\U$ would
-give a point of the sphere at distance at least $r$ from every $x_i$.
+Fix $r>0$ and lift a finite open $r$-net $x_1,\ldots,x_k$ in $\Sph$ to
+representatives $x_{i,n}\in O_n$. For almost all $n$, their pairwise
+distances agree with those of the $x_i$ to within $r$. They also form
+a closed $r$-net in $O_n$ for almost all $n$. Otherwise, on a set in
+$\U$, choose $a_n$ farther than $r$ from every $x_{i,n}$, and choose
+$a_n\in O_n$ arbitrarily elsewhere. Then $d(\pi a,x_i)\ge r$ for every
+$i$, contradicting the open net on the sphere.
 
-For such an $n$, put the two spaces side by side and join each center
-$x_i$ to its representative $x_{i,n}$ by an edge of length $r/2$.
-Keep the original distances as edge lengths within each space and take
-the shortest-path metric on the disjoint union. There are no shortcuts.
-Indeed, a detour from $x_i$ to $x_j$ through the other space costs at least
+For such an $n$, join each $x_i$ to $x_{i,n}$ by an edge of length $r/2$
+and use the original distances as edge lengths within each space.
+In the resulting path metric a detour from $x_i$ to $x_j$ through the
+other space costs at least
 \[
                   r+d_n(x_{i,n},x_{j,n})\ge d(x_i,x_j),
 \]
-and the same estimate holds with the spaces interchanged.
-Thus both spaces embed isometrically. Each lies within Hausdorff distance
-$r$ of its centers, and the two sets of centers lie within $r/2$ of
-each other. The triangle inequality gives
+and likewise with the spaces interchanged. Removing successive pairs
+of crossings never increases path length, so both inclusions are
+isometric. Each space is within Hausdorff distance $r$ of its centers,
+and the two center sets are within $r/2$ of each other. Thus
 $\GH(O_n,\Sph)\le r+r/2+r=5r/2$.
 
-For each $m\ge1$, take $r=1/(3m)$ and choose such an index $n(m)$.
-Then $\GH(O_{n(m)},\Sph)<1/m$, so the finite homogeneous spaces
-$O_{n(m)}$ converge to $\Sph$ in Gromov--Hausdorff distance.
-Gelander proved that no sphere of dimension at least two can arise
-as such a limit \cite[Corollary~1.3 and Remark~1.5(2)]{Gel}.
-This applies here because the normalized chordal metric induces the
-usual topology on $\Sph$. The contradiction proves the theorem.\hfill$\square$
+For each $m\ge1$, choose $n(m)$ as above with $r=1/(3m)$.
+Then $\GH(O_{n(m)},\Sph)<1/m$, so $\Sph$ is a limit of
+finite homogeneous spaces.
+
+Gelander's theorem excludes such limits for spheres of dimension
+at least two \cite[Corollary~1.3 and Remark~1.5(2)]{Gel}.
+It applies because the normalized chordal metric induces the usual
+topology on $\Sph$. This proves the theorem.\qed
+
+\medskip
+\noindent\textbf{Remark (one rotation).} A single rotation $R$ always gives a pseudofinite
+structure $(\Sph,d,R)$. Keep the axis fixed and approximate the angle by
+rational multiples of $2\pi$. The resulting rotations $S_n$ have finite
+orders $q_n$ and converge uniformly to $R$. For a finite $1/n$-net $E_n$
+in $\Sph$, put $A_n=\bigcup_{0\le k<q_n} S_n^k(E_n)$. Then $S_n$ permutes
+$A_n$ isometrically. Fix a nonprincipal ultrafilter $\U$ on $\mathbb N$.
+By compactness and $1/n$-density, $[a_n]\mapsto\ulim a_n$ is an isometry
+from $\prod_{\U}(A_n,d)$ onto $\Sph$. Uniform convergence gives
+$\ulim S_n a_n=R(\ulim a_n)$, so the claim follows from \cite[Lemma~2.4]{GL}.
 
 \begin{thebibliography}{GL}
-\small
+\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
 \bibitem[B]{Bor}
 K.~Borsuk,
 \href{https://doi.org/10.4064/fm-20-1-177-190}{Drei S\"atze \"uber die $n$-dimensionale euklidische Sph\"are},
