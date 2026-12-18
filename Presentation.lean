@@ -9,27 +9,27 @@ open Filter Function
 open scoped Topology
 namespace FiniteApproximation
 
-variable {X : Type} [MetricSpace X]
+variable {S X : Type} [MetricSpace X]
 
 /-- Realizations of the three simultaneous estimates of Lemma 1.
 The index type need not be a subset of the target or of a finite model. -/
-def NetModels (R : Fin 2 → X → X) : Prop :=
+def NetModels (R : S → X → X) : Prop :=
   ∀ (I : Type) [Finite I] [Nonempty I] (x : I → X) (r : ℝ), 0 < r → r ≤ 1 →
     (∀ z : X, ∃ i, dist z (x i) < r) →
     ∃ (A : Type) (_d : MetricSpace A) (_fin : Fintype A) (_ne : Nonempty A)
-      (G : Fin 2 → A → A) (b : I → A),
+      (G : S → A → A) (b : I → A),
       (∀ a c : A, dist a c ≤ 1) ∧ (∀ s, Short (G s)) ∧
       (∀ i l, |dist (b i) (b l) - dist (x i) (x l)| ≤ r) ∧
       (∀ s i l, |dist (G s (b i)) (b l) - dist (R s (x i)) (x l)| ≤ r) ∧
       ∀ a : A, ∃ i, dist a (b i) ≤ 2*r
 
-variable [CompactSpace X] [Nonempty X] {R : Fin 2 → X → X}
+variable [CompactSpace X] [Nonempty X] {R : S → X → X}
 
 /-- Choose centres in one finite model. Distinct indices may label the
 same point. The three conclusions on q are the 5r, 4r and 5r estimates. -/
 theorem NetModels.stage (hp : NetModels R) (r : ℝ) (hr : 0 < r) (hr' : r ≤ 1) :
     ∃ (A : Type) (_d : MetricSpace A) (_fin : Fintype A) (_ne : Nonempty A)
-      (G : Fin 2 → A → A) (q : A → X),
+      (G : S → A → A) (q : A → X),
       (∀ a c : A, dist a c ≤ 1) ∧ (∀ s, Short (G s)) ∧
       (∀ a c, |dist (q a) (q c) - dist a c| ≤ 5*r) ∧
       (∀ z : X, ∃ a : A, dist (q a) z ≤ 4*r) ∧
@@ -74,7 +74,7 @@ therefore nonprincipal. -/
 theorem presentation (hR : ∀ s, Short (R s)) (hp : NetModels R) :
     ∃ (A : ℕ → Type) (_d : ∀ i, MetricSpace (A i))
       (_fin : ∀ i, Fintype (A i)) (_ne : ∀ i, Nonempty (A i))
-      (U : Ultrafilter ℕ) (π : ((i : ℕ) → A i) → X) (G : ∀ i, Fin 2 → A i → A i),
+      (U : Ultrafilter ℕ) (π : ((i : ℕ) → A i) → X) (G : ∀ i, S → A i → A i),
       (↑U : Filter ℕ) ≤ atTop ∧ (∀ i (a c : A i), dist a c ≤ 1) ∧
       Presents U π ∧ (∀ i s, Short (G i s)) ∧
       ∀ s, Lifts π (fun i => G i s) (R s) := by

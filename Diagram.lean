@@ -10,10 +10,10 @@ namespace FiniteApproximation.Logic
 variable {X I : Type} [MetricSpace X] [Finite I] [Nonempty I]
   {R : Fin 2 → X → X} {r : ℝ}
 
-private def centre (i : I) : Term (I ⊕ Empty) := .var (.inl i)
+private def centre (i : I) : Term (Fin 2) (I ⊕ Empty) := .var (.inl i)
 
 def diagram (R : Fin 2 → X → X) (hd : ∀ a b : X, dist a b ≤ 1) (x : I → X)
-    (r : ℝ) (hr : 0 < r) : Sentence :=
+    (r : ℝ) (hr : 0 < r) : Sentence (Fin 2) :=
   .infQ (I := I) (.join
     (.largest fun p : I × I =>
       error (dist (x p.1) (x p.2)) ⟨dist_nonneg, hd _ _⟩

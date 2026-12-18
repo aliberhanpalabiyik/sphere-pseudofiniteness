@@ -19,7 +19,15 @@ The point of the example is the fixed continuity requirement. A finite net can a
 
 The paper cites Borsuk–Ulam and Gelander. Lean proves the two instances it needs. In particular, [the premise in the reduction](Article.lean#L71-L90) is discharged in [Main.lean](Main.lean). The [proof comparison](PROOF_MAP.md) records where Lean uses an equivalent argument or supplies more detail.
 
-The short closing remark about **one rotation** is a separate mathematical observation. The main theorem does not depend on it. The [audit of the counterexample](Audit.lean) covers the two-rotation result.
+## Why one rotation cannot give this counterexample
+
+A rotation fixes a pole, so every point of an orbit stays the same distance from that pole. [No orbit is dense](OneRotation.lean#L55-L73). This explains why the argument in §4 needs both rotations.
+
+The [closing remark](paper/sphere.tex#L327-L336) proves more. **For any axis and angle, the sphere with one named rotation is pseudofinite.** Approximate the angle by rational turns and close a finite net under one period of the approximating rotation. Its restriction to the resulting finite set preserves distances exactly. The [proof comparison](PROOF_MAP.md#one-rotation) explains why these finite models recover the values of all sentences.
+
+Lean checks [arbitrary axes and angles](OneRotation.lean#L34-L46) and [each of the two named rotations separately](OneRotation.lean#L48-L53). The [definition of pseudofiniteness](Logic.lean#L87-L94) uses `Unit` for one unary symbol and `Fin 2` for the pair.
+
+Closing a net under one rotation need not make it invariant under the other. If common finite models satisfied the [net estimates](Presentation.lean#L16-L24) for both rotations at every scale, [transfer](Transfer.lean#L97-L108) would make the pair pseudofinite, contradicting the theorem.
 
 ## Check the proof
 
@@ -33,11 +41,11 @@ lake build
 lake env lean Audit.lean
 ```
 
-If you already have the repository, start with `lake exe cache get` in its root directory. The cache command fetches compiled dependencies. The first build compiles all 20 project modules. Subsequent builds reuse unchanged outputs. For a clean check, clone into a new directory and repeat the commands there.
+If you already have the repository, start with `lake exe cache get` in its root directory. The cache command fetches compiled dependencies. The first build compiles all 25 project modules. Subsequent builds reuse unchanged outputs. For a clean check, clone into a new directory and repeat the commands there.
 
 - **Versions.** [lean-toolchain](lean-toolchain) selects Lean 4.24.0. [lake-manifest.json](lake-manifest.json) pins [Mathlib](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7) and its dependencies. Use the committed manifest when reproducing the proof.
-- **Expected result.** Lake reports `Build completed successfully`. [Audit.lean](Audit.lean) prints the result for every irrational parameter and checks the concrete choice $\sqrt{2}-1$ without hypotheses.
-- **Axiom checks.** The default build checks the axiom lists of the sphere obstruction, the main theorem and the concrete example. A change to any list fails the build. The expected list is `[propext, Classical.choice, Quot.sound]`.
+- **Expected result.** Lake reports `Build completed successfully`. [Audit.lean](Audit.lean) prints the result for every irrational parameter and checks the concrete choice $\sqrt{2}-1$ without hypotheses. It also prints the one-rotation results, which require no irrationality assumption.
+- **Axiom checks.** The default build checks the axiom lists of the sphere obstruction, the main theorem, the concrete example and all four [one-rotation statements](OneRotation.lean#L34-L73). A change to any list fails the build. The expected list is `[propext, Classical.choice, Quot.sound]`.
 
 ## Build the paper
 

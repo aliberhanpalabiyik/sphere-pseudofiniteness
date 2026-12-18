@@ -13,6 +13,7 @@ name = "Article"
 roots = [
   "FiniteApproximation", "Logic", "Diagram", "Presentation", "Uniform",
   "Rotations", "Scaling", "Chordal", "BorsukUlam", "Article",
+  "Transfer", "PeriodicNets", "PeriodicRotations", "RotationAxes", "OneRotation",
   "Frame", "MatrixLimits", "Stability", "Commutator", "FiniteActions",
   "Transitivity", "Clifford", "GHLimit", "Main", "Audit"
 ]

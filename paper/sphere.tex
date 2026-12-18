@@ -324,15 +324,16 @@ It applies because the normalized chordal metric induces the usual
 topology on $\Sph$. This proves the theorem.\qed
 
 \medskip
-\noindent\textbf{Remark (one rotation).} A single rotation $R$ always gives a pseudofinite
-structure $(\Sph,d,R)$. Keep the axis fixed and approximate the angle by
-rational multiples of $2\pi$. The resulting rotations $S_n$ have finite
-orders $q_n$ and converge uniformly to $R$. For a finite $1/n$-net $E_n$
-in $\Sph$, put $A_n=\bigcup_{0\le k<q_n} S_n^k(E_n)$. Then $S_n$ permutes
-$A_n$ isometrically. Fix a nonprincipal ultrafilter $\U$ on $\mathbb N$.
-By compactness and $1/n$-density, $[a_n]\mapsto\ulim a_n$ is an isometry
-from $\prod_{\U}(A_n,d)$ onto $\Sph$. Uniform convergence gives
-$\ulim S_n a_n=R(\ulim a_n)$, so the claim follows from \cite[Lemma~2.4]{GL}.
+\noindent\textbf{Remark (one rotation).} A rotation $R$ preserves distance to a pole,
+so no orbit is dense. In fact, $(\Sph,d,R)$ is always pseudofinite.
+With the axis fixed, approximate the angle by rational multiples of $2\pi$.
+The resulting rotations $S_n$ have finite orders $q_n$ and converge uniformly
+to $R$. For a finite $1/n$-net $E_n$ in $\Sph$, put
+$A_n=\bigcup_{0\le k<q_n} S_n^k(E_n)$. Then $S_n$ permutes $A_n$ isometrically.
+For a nonprincipal ultrafilter $\U$, compactness and $1/n$-density make
+$[a_n]\mapsto\ulim a_n$ an isometry from $\prod_\U(A_n,d)$ onto $\Sph$.
+Since $\ulim S_n a_n=R(\ulim a_n)$ by uniform convergence,
+\cite[Lemma~2.4]{GL} gives the claim.
 
 \medskip
 \noindent{\small\textbf{Declaration of AI use.} OpenAI Codex assisted with the literature
